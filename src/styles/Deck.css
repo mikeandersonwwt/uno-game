@@ -1,0 +1,151 @@
+.deck-area {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin: 20px 0;
+  position: relative;
+  padding: 20px;
+}
+
+.draw-pile, .discard-pile {
+  position: relative;
+  width: 150px;
+  height: 220px;
+}
+
+.draw-pile .card,
+.discard-pile .card,
+.draw-pile .card-back,
+.discard-pile .card-back {
+  transform: scale(1.25);
+  transform-origin: top left;
+}
+
+.draw-pile {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.card-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.draw-pile:hover {
+  transform: scale(1.05);
+}
+
+.draw-pile::before {
+  content: "DRAW";
+  position: absolute;
+  bottom: -25px;
+  left: 35%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 0 0 3px #000000;
+}
+
+.discard-pile::before {
+  content: "DISCARD";
+  position: absolute;
+  bottom: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 0 0 3px #000000;
+}
+
+/* Card stacking effect for draw pile */
+.draw-pile .card-back::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  width: 100%;
+  height: 100%;
+  background-color: #333;
+  border-radius: 10px;
+  z-index: -1;
+}
+
+.draw-pile .card-back::after {
+  content: "";
+}
+
+
+.current-color-indicator {
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: bold;
+  color: white;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+}
+
+.current-color-indicator.red {
+  background-color: #D50000;
+}
+
+.current-color-indicator.blue {
+  background-color: #2196F3;
+}
+
+.current-color-indicator.green {
+  background-color: #4CAF50;
+}
+
+.current-color-indicator.yellow {
+  background-color: #FFEB3B;
+  color: #333;
+  text-shadow: none;
+}
+
+.direction-indicator {
+  position: absolute;
+  bottom: -48px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.direction-arrow {
+  font-size: 22px;
+  color: white;
+  line-height: 1;
+}
+
+.direction-label {
+  font-size: 13px;
+  font-weight: bold;
+  color: white;
+  text-shadow: 0 0 3px #000;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 768px) {
+  .deck-area {
+    gap: 20px;
+  }
+  
+  .draw-pile, .discard-pile {
+    width: 70px;
+    height: 100px;
+  }
+  
+  .current-color-indicator {
+    font-size: 12px;
+    padding: 3px 8px;
+  }
+}

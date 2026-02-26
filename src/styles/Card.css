@@ -1,0 +1,99 @@
+.card {
+  width: 80px;
+  height: 120px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  margin: 0 5px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+/* Larger cards for deck area */
+.deck-area .card {
+  width: 110px;
+  height: 170px;
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.card-red {
+  background-color: #D50000;
+}
+
+.card-blue {
+  background-color: #2196F3;
+}
+
+.card-green {
+  background-color: #4CAF50;
+}
+
+.card-yellow {
+  background-color: #FFEB3B;
+  color: #333;
+  text-shadow: none;
+}
+
+.card-back {
+  background-color: #333;
+}
+
+.card-disabled {
+  cursor: default;
+}
+
+.card-disabled:hover {
+  transform: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.card-placeholder {
+  background-color: rgba(0, 0, 0, 0.1);
+  border: 2px dashed #ccc;
+}
+
+.card-value {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* SVG cards handle wild card styling internally */
+
+.cards-remaining {
+  position: absolute;
+  bottom: -25px;
+  left: 65%;
+  font-size: 14px;
+  color: white;
+  text-shadow: 0 0 3px #000000;
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  .card {
+    width: 60px;
+    height: 90px;
+    font-size: 18px;
+    margin: 0 2px;
+  }
+  
+  .card-back::after {
+    font-size: 20px;
+  }
+}

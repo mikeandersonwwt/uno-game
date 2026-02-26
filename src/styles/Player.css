@@ -1,0 +1,174 @@
+.player {
+  padding: 15px;
+  width: 100%;
+  max-width: 800px;
+  z-index: 5;
+}
+
+/* Current player highlight removed */
+
+.player-name {
+  font-size: 24px; /* Increased from 18px to 24px */
+  font-weight: bold;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white; /* White text color */
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5); /* Add shadow for better readability */
+  letter-spacing: 0.5px; /* Slightly increased letter spacing for better readability */
+}
+
+.player-name.active-turn {
+  color: #ff1a1a;
+  font-weight: 900;
+  text-shadow: 0 0 8px rgba(255, 26, 26, 0.6);
+}
+
+.player-name-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+}
+
+.player-name-row .player-name {
+  margin-bottom: 0;
+}
+
+.current-turn-indicator {
+  margin-left: 10px;
+  animation: pulse 1.5s infinite;
+}
+
+.player-hand {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  min-height: 130px;
+  position: relative;
+  perspective: 600px;
+  margin: 20px 0;
+  height: 150px;
+}
+
+.card-wrapper {
+  margin: 5px;
+  transition: transform 0.2s;
+}
+
+.human-player .card-wrapper:hover {
+  transform: translateY(-5px);
+}
+
+.computer-player .card-wrapper {
+  transform: scale(0.9);
+}
+
+.uno-indicator {
+  position: static;
+  background-color: #D50000;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-weight: bold;
+  animation: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+}
+
+/* Player positioning is now handled by position classes in Game.css */
+
+/* Adjust player hands for each position */
+.player-position-2 .player-hand {
+  transform: rotate(180deg);
+}
+
+/* Side players don't need additional rotation since the container is already rotated */
+.player-position-1 .card-wrapper,
+.player-position-3 .card-wrapper {
+  margin: 2px;
+}
+
+/* Make side players more compact */
+.player-position-1,
+.player-position-3 {
+  padding: 10px;
+  max-height: 200px;
+}
+
+
+.player-position-1 .card-count,
+.player-position-3 .card-count {
+  margin-bottom: 20px;
+}
+
+.player-position-2 .player-name-row {
+  margin-top: 40px;
+}
+
+/* Player 1 styling */
+.flipped-text {
+  transform: rotate(180deg);
+}
+
+/* Human player (bottom) - straight line card layout with bigger cards */
+.player-position-0 .player-hand {
+  flex-wrap: nowrap;
+  justify-content: center;
+  margin-top: 50px;
+}
+
+/* Make human player cards bigger */
+.player-position-0 .card {
+  transform: scale(1.5);
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes bounce {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-5px);
+  }
+}
+
+.card-count {
+  font-size: 14px;
+  color: white; /* White text color */
+  margin-top: 5px;
+  background-color: rgba(0, 0, 0, 0.4); /* Darker semi-transparent background */
+  padding: 3px 8px;
+  border-radius: 10px;
+  display: inline-block;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5); /* Add shadow for better readability */
+}
+
+@media (max-width: 768px) {
+  .player {
+    padding: 10px;
+  }
+  
+  .player-hand {
+    min-height: 100px;
+    height: 120px;
+  }
+  
+  .card-count {
+    font-size: 12px;
+    padding: 2px 6px;
+  }
+}
