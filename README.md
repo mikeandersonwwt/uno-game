@@ -2,7 +2,7 @@
 
 A modern, web-based implementation of the classic UNO card game, built with React. Play against three computer opponents in a fully functional browser game.
 
-**[Play the Game Live](#)**
+**[Play the Game Live](https://mikeandersonwwt.github.io/uno-game/)**
 
 ## Project Overview
 
